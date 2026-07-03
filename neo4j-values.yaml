@@ -1,0 +1,22 @@
+neo4j:
+  # Name must match the service selector "app: neo4j-standalone"
+  name: "neo4j-standalone"
+
+  # Project requirement: password must be exactly this
+  password: "processingpipeline"
+
+  # Size for Neo4j container
+  resources:
+    cpu: "0.5"
+    memory: "2Gi"
+
+  # Install the Graph Data Science plugin
+  env:
+    NEO4J_PLUGINS: '["graph-data-science"]'
+
+# Volumes configuration for Neo4j
+volumes:
+  data:
+    # REQUIRED: specify a volume mode
+    # Using defaultStorageClass for an auto-provisioned volume
+    mode: "defaultStorageClass"
